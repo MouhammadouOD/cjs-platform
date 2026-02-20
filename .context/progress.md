@@ -16,7 +16,7 @@
 | 2 | Auth API | ✅ Terminé | 🟢 17 tests | feat(auth) |
 | 3 | Membres CRUD API | ✅ Terminé | 🟢 24 tests | feat(membres) |
 | 4 | Frontend Foundation (stores/router) | ✅ Inclus dans Ph.0 | 🟢 | - |
-| 5 | Composants UI Library | ⏳ À faire | ❌ | - |
+| 5 | Composants UI Library | ✅ Terminé | 🟢 16 tests | feat(ui) |
 | 6 | Landing Page + Auth Views | ⏳ À faire | ❌ | - |
 | 7 | Dashboard + Membres Views | ⏳ À faire | ❌ | - |
 | 8 | Sécurité & Polish | ⏳ À faire | ❌ | - |
