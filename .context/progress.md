@@ -5,7 +5,7 @@
 
 ---
 
-## Statut Global : 🔄 Phase 1 terminée — Phase 2 à démarrer
+## Statut Global : 🔄 Phases 1-3 terminées — Phase 5 UI Components à démarrer
 
 ## Phases
 
@@ -13,8 +13,8 @@
 |-------|-----|--------|-------|--------|
 | 0 | Infrastructure Docker + Frontend Foundation | ✅ Terminé | 🟢 43 tests | À faire (initial) |
 | 1 | Modèles & Base de données | ✅ Terminé | 🟢 20 tests (BE) | feat(database) |
-| 2 | Auth API | ⏳ À faire | ❌ | - |
-| 3 | Membres CRUD API | ⏳ À faire | ❌ | - |
+| 2 | Auth API | ✅ Terminé | 🟢 17 tests | feat(auth) |
+| 3 | Membres CRUD API | ✅ Terminé | 🟢 24 tests | feat(membres) |
 | 4 | Frontend Foundation (stores/router) | ✅ Inclus dans Ph.0 | 🟢 | - |
 | 5 | Composants UI Library | ⏳ À faire | ❌ | - |
 | 6 | Landing Page + Auth Views | ⏳ À faire | ❌ | - |
@@ -102,7 +102,7 @@ frontend/tests/unit/utils/validators.test.ts    # 31 tests
 - Les specs dans `.context/specs/` décrivent l'implémentation prévue — à mettre à jour si divergence
 
 ### Dernière action
-Phase 1 terminée - 20 tests PHPUnit GREEN + frontend npm fixed
+Phases 2+3 terminées - 61 tests PHPUnit GREEN total (20 Unit + 17 Auth + 24 Membres)
 
 ---
 
