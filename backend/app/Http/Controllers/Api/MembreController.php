@@ -33,7 +33,7 @@ class MembreController extends Controller
     {
         $data = $request->validated();
 
-        foreach (['nom', 'prenom', 'adresse', 'ville'] as $field) {
+        foreach (['nom', 'prenom', 'adresse', 'ville', 'telephone'] as $field) {
             if (isset($data[$field])) {
                 $data[$field] = strip_tags($data[$field]);
             }
@@ -55,7 +55,7 @@ class MembreController extends Controller
 
         $data = $request->validated();
 
-        foreach (['nom', 'prenom', 'adresse', 'ville'] as $field) {
+        foreach (['nom', 'prenom', 'adresse', 'ville', 'telephone'] as $field) {
             if (isset($data[$field])) {
                 $data[$field] = strip_tags($data[$field]);
             }
