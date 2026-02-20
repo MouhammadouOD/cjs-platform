@@ -24,7 +24,7 @@
       <tbody class="bg-white divide-y divide-gray-100">
         <!-- Loading skeletons -->
         <template v-if="loading">
-          <tr v-for="i in 5" :key="i">
+          <tr v-for="i in 5" :key="i" data-testid="skeleton-row">
             <td v-for="col in columns" :key="col.key" class="px-6 py-4">
               <div class="skeleton h-4 w-full" />
             </td>

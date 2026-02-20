@@ -7,7 +7,7 @@ export const dashboardService = {
    * Fetch dashboard statistics (totals, actifs, inactifs, etc.)
    */
   async getStats(): Promise<ApiResponse<DashboardStats>> {
-    const { data } = await api.get<ApiResponse<DashboardStats>>('/dashboard/stats')
+    const { data } = await api.get<ApiResponse<DashboardStats>>('/api/dashboard/stats')
     return data
   },
 }
