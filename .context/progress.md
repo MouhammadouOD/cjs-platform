@@ -5,19 +5,19 @@
 
 ---
 
-## Statut Global : 🔄 Phases 1-3 terminées — Phase 5 UI Components à démarrer
+## Statut Global : 🔄 Phases 0-5 terminées — Phase 6 Landing Page en cours
 
 ## Phases
 
 | Phase | Nom | Statut | Tests | Commit |
 |-------|-----|--------|-------|--------|
-| 0 | Infrastructure Docker + Frontend Foundation | ✅ Terminé | 🟢 43 tests | À faire (initial) |
-| 1 | Modèles & Base de données | ✅ Terminé | 🟢 20 tests (BE) | feat(database) |
-| 2 | Auth API | ✅ Terminé | 🟢 17 tests | feat(auth) |
-| 3 | Membres CRUD API | ✅ Terminé | 🟢 24 tests | feat(membres) |
+| 0 | Infrastructure Docker + Frontend Foundation | ✅ Terminé | 🟢 43 FE tests | 442294d |
+| 1 | Modèles & Base de données | ✅ Terminé | 🟢 20 BE tests | 099c6ce |
+| 2 | Auth API | ✅ Terminé | 🟢 17 BE tests | 2e445d0 |
+| 3 | Membres CRUD API | ✅ Terminé | 🟢 24 BE tests | 2e445d0 |
 | 4 | Frontend Foundation (stores/router) | ✅ Inclus dans Ph.0 | 🟢 | - |
-| 5 | Composants UI Library | ✅ Terminé | 🟢 16 tests | feat(ui) |
-| 6 | Landing Page + Auth Views | ⏳ À faire | ❌ | - |
+| 5 | Composants UI Library | ✅ Terminé | 🟢 16 FE tests | 3beed00 |
+| 6 | Landing Page + Auth Views | 🔄 En cours | ❌ | - |
 | 7 | Dashboard + Membres Views | ⏳ À faire | ❌ | - |
 | 8 | Sécurité & Polish | ⏳ À faire | ❌ | - |
 | 9 | Bonus Features | ⏳ À faire | ❌ | - |
@@ -28,93 +28,126 @@
 
 ---
 
-## Phase 0 - Ce qui a été fait
-
-### Fichiers créés
-```
-docker-compose.yml
-docker/php/Dockerfile       # PHP 8.3-fpm + Composer
-docker/php/php.ini
-docker/nginx/default.conf   # Security headers inclus
-docker/mysql/my.cnf
-Makefile                    # Toutes commandes make
-.gitignore
-README.md
-backend/.env.example
-frontend/.env.example
-
-# Vue.js 3 SPA
-frontend/package.json       # + axios, @vueuse/core, tailwindcss
-frontend/tailwind.config.ts # Palette CJS (vert/jaune/rouge)
-frontend/postcss.config.js
-frontend/vite.config.ts     # host 0.0.0.0, polling HMR
-frontend/vitest.config.ts   # globals, coverage v8
-frontend/src/assets/main.css
-
-# TypeScript types
-frontend/src/types/auth.types.ts
-frontend/src/types/membre.types.ts
-frontend/src/types/api.types.ts
-
-# Services (API layer)
-frontend/src/services/api.ts          # Axios + Bearer + 401 redirect
-frontend/src/services/auth.service.ts
-frontend/src/services/membres.service.ts
-frontend/src/services/dashboard.service.ts
-
-# Pinia stores
-frontend/src/stores/auth.store.ts     # token/user/isAdmin/isAuthenticated
-frontend/src/stores/membres.store.ts
-frontend/src/stores/notification.store.ts
-
-# Vue Router
-frontend/src/router/index.ts          # Guards requiresAuth/requiresGuest
-
-# Vues placeholder (à compléter phases 6-7)
-frontend/src/views/LandingView.vue
-frontend/src/views/LoginView.vue
-frontend/src/views/RegisterView.vue
-frontend/src/views/DashboardView.vue
-frontend/src/views/MembresView.vue
-frontend/src/views/NotFoundView.vue
-
-# Composants
-frontend/src/components/common/NotificationToast.vue
-
-# Utils
-frontend/src/utils/validators.ts    # 12 validators
-frontend/src/utils/formatters.ts
-
-# Tests (43 passent ✅)
-frontend/tests/unit/stores/auth.store.test.ts   # 12 tests
-frontend/tests/unit/utils/validators.test.ts    # 31 tests
-
-# Context
-.context/MEMORY.md
-.context/progress.md
-.context/specs/phase-0 à phase-9
-```
-
-### Notes importantes Phase 0
-- Docker Desktop doit être démarré manuellement avant `make up`
-- `make install` doit être lancé après `make up` (crée Laravel via Docker)
-- Vue.js installé avec Node local (pas Docker) car Node 22 disponible localement
-- Les specs dans `.context/specs/` décrivent l'implémentation prévue — à mettre à jour si divergence
-
-### Dernière action
-Phases 2+3 terminées - 61 tests PHPUnit GREEN total (20 Unit + 17 Auth + 24 Membres)
+## État des tests (dernière vérification)
+- **Backend PHPUnit** : 61 tests GREEN (156 assertions)
+  - Unit/Models : 18 tests (UserModelTest x7, MembreModelTest x11)
+  - Feature/Auth : 17 tests (RegisterTest x8, LoginTest x6, LogoutTest x3)
+  - Feature/Membre : 21 tests (Index x6, Store x6, Update x5, Destroy x4)
+  - Feature/Dashboard : 3 tests
+- **Frontend Vitest** : 59 tests GREEN
+  - unit/stores/auth.store.test.ts : 12 tests
+  - unit/utils/validators.test.ts : 31 tests
+  - components/BaseButton.test.ts : 10 tests
+  - components/BaseInput.test.ts : 6 tests
 
 ---
 
-## Phase 1 - À venir
+## Commits (git log --oneline)
+```
+3beed00 feat(ui): implement base component library with Vitest tests
+2e445d0 feat(auth): implement register/login/logout/user endpoints with Sanctum (TDD)
+099c6ce feat(database): add User and Membre models with migrations, factories, scopes (TDD)
+442294d chore(infra): bootstrap Docker environment and Vue.js SPA foundation
+```
 
-**Prochaines étapes :**
-1. `make up` (démarrer Docker)
-2. `make install` (installer Laravel via Docker)
-3. Écrire tests Unit pour UserModel et MembreModel → RED
-4. Créer migrations users + membres → GREEN
-5. Implémenter models + scopes + factories + seeders
-6. `make test` → confirmer GREEN
-7. Commit : `feat(database): add User and Membre models with migrations, factories, scopes (TDD)`
+---
 
-**Specs :** `.context/specs/phase-1-database.md`
+## Ce qui est fait
+
+### Backend (Laravel 11 + Sanctum) ✅
+- `bootstrap/app.php` : API routes, Sanctum statefulApi, JSON exception handlers (401/403)
+- `routes/api.php` : POST /auth/register|login, GET|POST /auth/user|logout, GET /dashboard/stats, apiResource /membres
+- `app/Models/User.php` : HasApiTokens, fillable (name/prenom/email/password/role), membre() hasOne
+- `app/Models/Membre.php` : fillable complet, competences cast array, scopeActif/Inactif/Search
+- `app/Http/Controllers/Api/AuthController.php` : register (crée user + membre), login, user, logout
+- `app/Http/Controllers/Api/DashboardController.php` : stats (total/actifs/inactifs/villes)
+- `app/Http/Controllers/Api/MembreController.php` : index (pagination 10/pg, ?q=, ?statut=), store, show, update, destroy
+- `app/Http/Requests/Auth/RegisterRequest.php` : password strength rules
+- `app/Http/Requests/Membre/StoreMembreRequest.php` + `UpdateMembreRequest.php`
+- `app/Http/Resources/UserResource.php` + `MembreResource.php`
+- `app/Policies/MembrePolicy.php` : admin=all, membre=update own, delete=admin only
+- `database/migrations/` : users (+ prenom/role), membres (user_id nullable FK), personal_access_tokens
+- `database/factories/` : UserFactory, MembreFactory (données sénégalaises)
+- `database/seeders/` : UserSeeder (admin@cjs.sn / Admin@1234), MembreSeeder
+
+### Frontend (Vue 3 + Pinia) ✅
+- `src/stores/` : auth.store.ts, membres.store.ts, notification.store.ts
+- `src/services/` : api.ts (Axios Bearer), auth.service.ts, membres.service.ts, dashboard.service.ts
+- `src/router/index.ts` : routes + requiresAuth/requiresGuest guards
+- `src/types/` : auth.types.ts, membre.types.ts, api.types.ts
+- `src/utils/` : validators.ts (12 validators), formatters.ts
+- `src/components/common/` : BaseButton, BaseInput, BaseModal, BaseTable, BasePagination, BaseAlert, BaseCard, BaseSpinner, NotificationToast
+- `src/components/layout/AppNavbar.vue` : tricolor bar, sticky, hamburger mobile, logout ⚠️ NON COMMITÉ
+
+---
+
+## Phase 6 - Ce qui reste à faire
+
+### Fichiers à créer (Phase 6)
+
+#### Layout
+- `src/components/layout/AppFooter.vue` : liens, contact Dakar, copyright CJS
+- `src/components/layout/AppSidebar.vue` (pour le dashboard)
+
+#### Landing sections (voir screenshots dans `ressources/`)
+- `src/components/landing/HeroSection.vue` : pleine hauteur, 2 colonnes, stats row (500+ membres, etc), floating "+45% croissance" card
+- `src/components/landing/FeaturesSection.vue` : 3 cards (Gestion Membres/vert, Suivi/jaune, Talents/rouge)
+- `src/components/landing/AboutSection.vue` : 2 colonnes, photo + texte avec bullet points verts
+- `src/components/landing/StatsSection.vue` : section CTA fond vert
+
+#### Views
+- `src/views/LandingView.vue` : assembler toutes les sections landing
+- `src/views/LoginView.vue` : form email+password, "Se souvenir de moi", redirect post-login
+- `src/views/RegisterView.vue` : form 2 cols (Prenom|Nom), password avec règles visuelles, terms checkbox
+
+#### App.vue
+- Intégrer `<AppNavbar>` et `<NotificationToast>` dans `App.vue`
+- Ajouter `<RouterView>` avec transition de page
+
+#### Composable
+- `src/composables/useForm.ts` : validationRules, errors, isSubmitting, handleSubmit
+
+### Design références
+- Screenshots dans `ressources/landing_1.png` à `landing_4.png`, `login_page.png`, `register_page.png`
+- Palette : cjs-vert #00853F, cjs-jaune #FDEF42, cjs-rouge #E31B23, navy #1a2332
+
+---
+
+## Phase 7 - À venir après Phase 6
+
+Fichiers à créer :
+- `src/views/DashboardView.vue` : 4 stat cards, members récents, welcome message
+- `src/views/MembresView.vue` : orchestration search + filter + table + pagination + modal CRUD
+- `src/components/dashboard/StatsCards.vue` + `RecentActivity.vue`
+- `src/components/membres/MembresTable.vue`, `MembreForm.vue`, `MembreSearchBar.vue`, `MembreFilterTabs.vue`
+
+---
+
+## Problèmes connus / Notes importantes
+- MySQL port externe : 3307 (pas 3306, conflit local)
+- Docker npm : `npm install -g npm@11` requis dans la commande frontend (npm 10.9.x dans node:22-alpine incompatible avec package-lock.json v3)
+- PHP/Composer NON installés localement — tout via Docker
+- Les tests PHPUnit utilisent SQLite in-memory (voir phpunit.xml)
+- `user_id` sur la table `membres` est NULLABLE (membres peuvent exister sans compte user)
+- Pas de "Co-Authored-By: Claude" dans les commits
+
+---
+
+## Dernière action
+Arrêt brusque à : Phase 6 démarrée — AppNavbar.vue créé mais NON commité
+Prochaine étape : git add le AppNavbar, créer AppFooter, HeroSection, FeaturesSection, AboutSection, LandingView, LoginView, RegisterView, useForm, mettre à jour App.vue
+
+---
+
+## Protocole de reprise de session
+
+1. Lire ce fichier progress.md
+2. Lire `.context/MEMORY.md` pour la mémoire globale
+3. Exécuter `git log --oneline -5` → confirmer les commits listés ci-dessus
+4. Exécuter `make ps` (ou `docker compose ps`) → si containers éteints, `make up`
+5. Exécuter `make test` → confirmer 61 tests GREEN
+6. Exécuter `cd frontend && npm run test:unit` → confirmer 59 tests GREEN
+7. Exécuter `git status` → voir le fichier non commité (AppNavbar.vue)
+8. Continuer Phase 6 : commiter AppNavbar, puis créer AppFooter, sections landing, views, etc.
+
+**Specs Phase 6** : `.context/specs/phase-6-landing-auth-views.md`
