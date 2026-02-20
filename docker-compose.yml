@@ -38,7 +38,7 @@ services:
     container_name: cjs_mysql
     restart: unless-stopped
     ports:
-      - "3306:3306"
+      - "3307:3306"
     environment:
       MYSQL_ROOT_PASSWORD: rootpassword
       MYSQL_DATABASE: cjs_platform
@@ -65,7 +65,8 @@ services:
       - "5173:5173"
     volumes:
       - ./frontend:/app
-    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 5173"
+      - frontend_node_modules:/app/node_modules
+    command: sh -c "npm install -g npm@11 && npm install && npm run dev -- --host 0.0.0.0 --port 5173"
     networks:
       - cjs_network
     environment:
@@ -77,4 +78,6 @@ networks:
 
 volumes:
   mysql_data:
+    driver: local
+  frontend_node_modules:
     driver: local

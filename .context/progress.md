@@ -5,14 +5,14 @@
 
 ---
 
-## Statut Global : 🔄 Phase 0 terminée — Phase 1 à démarrer
+## Statut Global : 🔄 Phase 1 terminée — Phase 2 à démarrer
 
 ## Phases
 
 | Phase | Nom | Statut | Tests | Commit |
 |-------|-----|--------|-------|--------|
 | 0 | Infrastructure Docker + Frontend Foundation | ✅ Terminé | 🟢 43 tests | À faire (initial) |
-| 1 | Modèles & Base de données | ⏳ À faire | ❌ | - |
+| 1 | Modèles & Base de données | ✅ Terminé | 🟢 20 tests (BE) | feat(database) |
 | 2 | Auth API | ⏳ À faire | ❌ | - |
 | 3 | Membres CRUD API | ⏳ À faire | ❌ | - |
 | 4 | Frontend Foundation (stores/router) | ✅ Inclus dans Ph.0 | 🟢 | - |
@@ -102,7 +102,7 @@ frontend/tests/unit/utils/validators.test.ts    # 31 tests
 - Les specs dans `.context/specs/` décrivent l'implémentation prévue — à mettre à jour si divergence
 
 ### Dernière action
-Création du commit initial Phase 0 en attente
+Phase 1 terminée - 20 tests PHPUnit GREEN + frontend npm fixed
 
 ---
 
