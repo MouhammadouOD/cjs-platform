@@ -1,10 +1,15 @@
-<script setup lang="ts">
-// Phase 6: Full landing page implementation
-// Placeholder for Phase 0 scaffold
-</script>
-
 <template>
-  <div class="min-h-screen bg-white">
-    <p class="text-center py-10 text-gray-500">Landing Page — Phase 6</p>
-  </div>
+  <main class="flex flex-col min-h-screen">
+    <HeroSection />
+    <FeaturesSection />
+    <AboutSection />
+    <CTASection />
+  </main>
 </template>
+
+<script setup lang="ts">
+import HeroSection from '@/components/landing/HeroSection.vue'
+import FeaturesSection from '@/components/landing/FeaturesSection.vue'
+import AboutSection from '@/components/landing/AboutSection.vue'
+import CTASection from '@/components/landing/CTASection.vue'
+</script>

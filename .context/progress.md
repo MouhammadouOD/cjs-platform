@@ -17,10 +17,10 @@
 | 3 | Membres CRUD API | ✅ Terminé | 🟢 24 BE tests | 2e445d0 |
 | 4 | Frontend Foundation (stores/router) | ✅ Inclus dans Ph.0 | 🟢 | - |
 | 5 | Composants UI Library | ✅ Terminé | 🟢 16 FE tests | 3beed00 |
-| 6 | Landing Page + Auth Views | 🔄 En cours | ❌ | - |
-| 7 | Dashboard + Membres Views | ⏳ À faire | ❌ | - |
-| 8 | Sécurité & Polish | ⏳ À faire | ❌ | - |
-| 9 | Bonus Features | ⏳ À faire | ❌ | - |
+| 6 | Landing Page + Auth Views | ✅ Terminé | 🟢 63 FE tests | - |
+| 7 | Dashboard + Membres Views | ✅ Terminé | 🟢 73 FE tests | - |
+| 8 | Sécurité & Polish | ✅ Terminé | 🟢 73 FE / 67 BE | - |
+| 9 | Bonus Features | 🔄 En cours | ❌ | - |
 
 ## Légende
 - ⏳ À faire | 🔄 En cours | ✅ Terminé
@@ -134,8 +134,8 @@ Fichiers à créer :
 ---
 
 ## Dernière action
-Arrêt brusque à : Phase 6 démarrée — AppNavbar.vue créé mais NON commité
-Prochaine étape : git add le AppNavbar, créer AppFooter, HeroSection, FeaturesSection, AboutSection, LandingView, LoginView, RegisterView, useForm, mettre à jour App.vue
+Phase 7 terminée — Dashboard stats, gestion complète des Membres (CRUD), recherche, filtrage, pagination et tests unitaires de composants.
+Prochaine étape : Phase 8 — Sécurité (RBAC frontend), gestion fine des erreurs et polish UI final.
 
 ---
 
